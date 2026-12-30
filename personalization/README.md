@@ -65,6 +65,7 @@ personalization/
 ├── serving/    GenPage 모델 서버(파이썬 HTTP)
 ├── genpage2/   GenPage v2(진행 중)
 ├── docs/       데이터 계약·아키텍처·실험 명세·검증 기록(runs/)
+├── taobao/     Taobao 데이터 실험
 └── web/        이전 정적 화면. 지금 화면은 web 저장소
 ```
 
