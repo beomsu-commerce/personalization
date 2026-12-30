@@ -47,9 +47,19 @@ cd .. && python3 tools/check_doc_links.py
 
 ## 측정 스크립트의 전제
 
-- `tools/run-*.sh` 중 상점 앱을 띄우는 것은 backend의 jar, MySQL, Redis가 필요함
-- 저장소를 나눈 뒤 일부 스크립트는 backend에 있는 파일을 이 저장소에서 찾아 그대로는 돌지 않음([backend #580](https://github.com/beomsu-commerce/backend/issues/580))
-- 나누기 전 상태로 돌리려면 backend의 [`monorepo-final` 태그](https://github.com/beomsu-commerce/backend/tree/monorepo-final)를 씀
+상점 앱을 띄우는 `tools/run-*.sh` 는 [backend](https://github.com/beomsu-commerce/backend) 의 jar 와 도구를 씀. 두 저장소를 나란히 clone 하고 위치를 `BACKEND_DIR` 로 넘김
+
+```bash
+git clone https://github.com/beomsu-commerce/backend.git
+git clone https://github.com/beomsu-commerce/personalization.git
+(cd backend && ./gradlew -p commerce bootJar && docker compose -p pay up -d mysql redis)
+cd personalization
+BACKEND_DIR=../backend PY=/path/to/genpage-venv/bin/python bash tools/run-overload-real-model.sh
+```
+
+- 변수가 없거나 필요한 파일이 없으면 앱과 모델 서버를 띄우기 전에 멈추고 무엇이 없는지 알림
+- backend 스크립트를 직접 돌리면 결과가 이 저장소의 `personalization/docs/runs/` 에 남음. 이때는 `PERSONALIZATION_DIR` 를 넘김. 결과 위치(`OUT` 또는 `OUT_DIR`)를 직접 주면 필요 없음
+- 옛 측정을 잰 때의 코드로 돌리는 방법은 [runs/README.md](personalization/docs/runs/README.md#측정-기록의-커밋) 에 있음
 
 ## 기록 읽는 법
 

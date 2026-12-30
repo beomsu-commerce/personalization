@@ -2,7 +2,7 @@
 # X3(#317) — 생성하는 동안 품절되면: 재고 확인 방식 네 가지 × 품절 속도 R.
 #
 #   MODEL_CMD="python3 personalization/serving/genpage_server.py 8765" MODEL_URL=http://localhost:8765 \
-#     bash tools/run-v2-stock-race.sh
+#     BACKEND_DIR=/path/to/backend bash tools/run-v2-stock-race.sh
 #
 # 왜 방식마다 앱을 다시 띄우나: 방식은 기동 설정이고, 실행 중에 바꾸면 그 사이 요청이 섞인다(E3·E4·M7 과 같은 이유).
 # 모델 서버는 환경변수로 받는다. 기본은 v2(personalization/serving/genpage2_server.py, 8766)이고 그 파일이
@@ -34,7 +34,9 @@ WARMUP=${WARMUP:-8}
 CANDIDATE_WARMUP=${CANDIDATE_WARMUP:-60} # 품절 후보를 고르는 부하(초) — 품절은 주입하지 않는다
 PORT=${PORT:-18080}
 BASE="http://localhost:${PORT}"
-JAR=commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar
+. tools/lib/peer-repo.sh
+require_peer BACKEND_DIR beomsu-commerce/backend compose.yaml commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar
+JAR="$BACKEND_DIR/commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar"
 JAVA="$(/usr/libexec/java_home -v 21)/bin/java"
 PY=${PY:-python3}
 PRODUCT_LIMIT=${PRODUCT_LIMIT:-400}      # 품절 후보 수(노출 빈도 상위)
@@ -51,8 +53,6 @@ if [ -z "${MODEL_CMD+x}" ]; then
   fi
 fi
 MODEL_URL=${MODEL_URL:-http://localhost:8765}
-
-[ -f "$JAR" ] || { echo "$JAR 가 없다 — ./gradlew -p commerce bootJar 를 먼저 돌려라"; exit 1; }
 
 APP=""; MODEL=""
 stop_app() { [ -n "$APP" ] && kill "$APP" 2>/dev/null || true; APP=""; }
@@ -110,7 +110,7 @@ start_app() {
 }
 
 echo "== 인프라(mysql · redis)"
-docker compose up -d mysql redis >/dev/null 2>&1 || echo "  (경고: docker compose up 실패 — 이미 떠 있는 것을 쓴다)"
+docker compose -p pay -f "$BACKEND_DIR/compose.yaml" up -d mysql redis >/dev/null 2>&1 || echo "  (경고: docker compose up 실패 — 이미 떠 있는 것을 쓴다)"
 
 start_model || exit 1
 

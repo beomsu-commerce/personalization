@@ -12,7 +12,7 @@
 기록은 OUT/sessions-NAME.jsonl 에 세션마다 한 줄이다. 보인 상품 전부(행 · 자리) · 클릭 · 구매 · 지나친 것이 들어간다 — Netflix GenPage 의
 학습 예시(context · page · feedback)와 같은 모양이라, 나중에 반응으로 후학습(WBC)할 데이터로도 쓸 수 있다.
 
-A/B 로 쓸 때: 앱을 `rec-history` 실험을 켜고(새 솔트) 띄우고, run 뒤에 `tools/ab_analysis.py rec-history <since>` 로 판정한다.
+A/B 로 쓸 때: 앱을 `rec-history` 실험을 켜고(새 솔트) 띄우고, run 뒤에 backend 저장소의 `tools/ab_analysis.py rec-history <since>` 로 판정한다.
 since 는 run 이 출력하고 기록 첫 줄에도 남긴다. 레이트리밋을 끈 앱이어야 한다(가상 사용자가 한 IP 에서 온다).
 """
 import concurrent.futures
