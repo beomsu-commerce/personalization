@@ -16,6 +16,13 @@ jobs:
         run: |
           pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -r personalization/serving/requirements.txt -r personalization/requirements-genpage2.txt
+      # test_real_model_embedding 이 실제 모델을 오프라인으로 읽는다. 받아 두지 않으면 그 시험이 실패한다
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-multilingual-e5-small-v1
+      - name: Embedding model
+        run: hf download intfloat/multilingual-e5-small --include '*.json' --include '*.model' --include model.safetensors
       - name: genpage2
         working-directory: personalization
         run: python -m unittest discover -s genpage2/tests -t .
