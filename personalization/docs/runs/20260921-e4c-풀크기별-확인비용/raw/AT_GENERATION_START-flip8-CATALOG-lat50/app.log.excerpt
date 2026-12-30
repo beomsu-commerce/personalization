@@ -12,7 +12,7 @@
 
  :: Spring Boot ::                (v3.4.2)
 
-2026-09-22T05:09:12.166+09:00  INFO 17739 --- [be-commerce] [           main] c.b.becommerce.BeCommerceApplication     : Starting BeCommerceApplication v0.0.1-SNAPSHOT using Java 21.0.9 with PID 17739 (/Users/beomsu/Desktop/pay/build/libs/be-commerce-0.0.1-SNAPSHOT.jar started by beomsu in /Users/beomsu/Desktop/pay)
+2026-09-22T05:09:12.166+09:00  INFO 17739 --- [be-commerce] [           main] c.b.becommerce.BeCommerceApplication     : Starting BeCommerceApplication v0.0.1-SNAPSHOT using Java 21.0.9 with PID 17739 (~/Desktop/pay/build/libs/be-commerce-0.0.1-SNAPSHOT.jar started by beomsu in ~/Desktop/pay)
 2026-09-22T05:09:12.168+09:00  INFO 17739 --- [be-commerce] [           main] c.b.becommerce.BeCommerceApplication     : No active profile set, falling back to 1 default profile: "default"
 2026-09-22T05:09:12.861+09:00  INFO 17739 --- [be-commerce] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
 2026-09-22T05:09:12.862+09:00  INFO 17739 --- [be-commerce] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.

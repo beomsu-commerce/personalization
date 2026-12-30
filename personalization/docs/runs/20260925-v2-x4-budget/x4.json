@@ -1,7 +1,7 @@
 {
   "experiment": "X4",
   "mode": "validate",
-  "checkpoint": "/Users/beomsu/Desktop/pay/personalization/data/hm/model/genpage2/validate/ckpt/b-base-full",
+  "checkpoint": "~/Desktop/pay/personalization/data/hm/model/genpage2/validate/ckpt/b-base-full",
   "device": "cpu",
   "seed": 7,
   "customers": 500,

@@ -1,9 +1,9 @@
 {
   "mode": "final",
-  "ckpt": "/Users/beomsu/Desktop/pay/personalization/data/hm/model/genpage2/final/ckpt/f-base-full-1ep",
+  "ckpt": "~/Desktop/pay/personalization/data/hm/model/genpage2/final/ckpt/f-base-full-1ep",
   "args": {
     "mode": "final",
-    "ckpt": "/Users/beomsu/Desktop/pay/personalization/data/hm/model/genpage2/final/ckpt/f-base-full-1ep",
+    "ckpt": "~/Desktop/pay/personalization/data/hm/model/genpage2/final/ckpt/f-base-full-1ep",
     "limit": null,
     "data_dir": null,
     "batch": 256,

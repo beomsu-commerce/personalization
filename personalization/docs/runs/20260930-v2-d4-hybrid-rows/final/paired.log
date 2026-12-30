@@ -4,7 +4,7 @@
   "customers": 68984,
   "bootstrap": 2000,
   "seed": 7,
-  "a": "/Users/beomsu/Desktop/pay/personalization/docs/runs/20260929-v2-d3-page/final/B-1.json.gz",
+  "a": "~/Desktop/pay/personalization/docs/runs/20260929-v2-d3-page/final/B-1.json.gz",
   "b": [
     "docs/runs/20260930-v2-d4-hybrid-rows/final/H-4-1.json",
     "docs/runs/20260930-v2-d4-hybrid-rows/final/H-4-2.json",

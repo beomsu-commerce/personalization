@@ -1,12 +1,12 @@
 {
   "mode": "final",
-  "ckpt": "/Users/beomsu/Desktop/pay/personalization/data/hm/model/genpage2/final/ckpt/f-base-full-1ep",
+  "ckpt": "~/Desktop/pay/personalization/data/hm/model/genpage2/final/ckpt/f-base-full-1ep",
   "args": {
     "mode": "final",
     "limit": null,
     "scores": "/private/tmp/claude-501/-Users-beomsu-Desktop-pay/wt-d3/personalization/docs/runs/20260929-v2-d3-page/final/r/scores.json.gz",
     "variant": "G-row",
-    "ckpt": "/Users/beomsu/Desktop/pay/personalization/data/hm/model/genpage2/final/ckpt/f-base-full-1ep",
+    "ckpt": "~/Desktop/pay/personalization/data/hm/model/genpage2/final/ckpt/f-base-full-1ep",
     "batch": 256,
     "device": "auto",
     "data_dir": null,
