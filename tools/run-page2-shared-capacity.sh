@@ -13,6 +13,7 @@ OUT=${OUT:-personalization/docs/runs/$(date +%Y%m%d)-page2-capacity/shared}
 OUT=$(abs_path "$OUT")   # backend 스크립트에 넘기므로 절대 경로로 바꾼다
 export PORT=${PORT:-18091}
 ITEMS=$(abs_path "$ITEMS")
+mkdir -p "$(dirname "$OUT")"   # 모델 서버 · 실행 로그를 OUT 옆에 쓴다. 검사가 끝난 뒤라 실패해도 빈 폴더가 남지 않는다
 MODEL=""
 trap '[ -n "$MODEL" ] && kill "$MODEL" 2>/dev/null; wait 2>/dev/null || true' EXIT
 for PR in ${PAGE_RATES:-90 120}; do
