@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
 # ADR-067 의 다시 볼 조건(#284): 2쪽 앱 용량이 오른 뒤, 실제 GenPage 모델로 page-capacity none 대 shared 를 다시 잰다.
 #
-#   PY=/path/to/genpage-venv/bin/python ITEMS=/path/activity-items.json bash tools/run-page2-shared-capacity.sh
+#   BACKEND_DIR=/path/to/backend PY=/path/to/genpage-venv/bin/python ITEMS=/path/activity-items.json bash tools/run-page2-shared-capacity.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
+. tools/lib/peer-repo.sh
 PY=${PY:?GenPage 가상환경의 python 경로를 PY 로 준다}
 ITEMS=${ITEMS:?활동 상품 목록 JSON 경로를 ITEMS 로 준다}
-export GENPAGE_DATA=${GENPAGE_DATA:-personalization/data}
+require_backend_overload
+export GENPAGE_DATA=$(abs_path "${GENPAGE_DATA:-personalization/data}")
 OUT=${OUT:-personalization/docs/runs/$(date +%Y%m%d)-page2-capacity/shared}
+OUT=$(abs_path "$OUT")   # backend 스크립트에 넘기므로 절대 경로로 바꾼다
 export PORT=${PORT:-18091}
+ITEMS=$(abs_path "$ITEMS")
 MODEL=""
 trap '[ -n "$MODEL" ] && kill "$MODEL" 2>/dev/null; wait 2>/dev/null || true' EXIT
 for PR in ${PAGE_RATES:-90 120}; do
@@ -20,7 +24,7 @@ for PR in ${PAGE_RATES:-90 120}; do
     MODEL=$!
     for _ in $(seq 1 120); do curl -sf http://localhost:8765/health >/dev/null 2>&1 && break; sleep 1; done
     APP_RECOMMENDATION_MODEL_PAGE_CAPACITY=$CAP POLICIES=ADMISSION ADMISSION_ESTIMATE=OBSERVED MODEL_KIND=genpage \
-      ACTIVITY_ITEMS="$ITEMS" RATES=150 PAGE_RATE="$PR" OUT_DIR="$OUT/$CAP-page-$PR" bash tools/run-inference-overload.sh \
+      ACTIVITY_ITEMS="$ITEMS" RATES=150 PAGE_RATE="$PR" OUT_DIR="$OUT/$CAP-page-$PR" bash "$BACKEND_DIR/tools/run-inference-overload.sh" \
       > "$OUT.$CAP-$PR.log" 2>&1 || true
     grep -h '^\[\(E3\|PAGE\)\]' "$OUT/$CAP-page-$PR/raw/summary.txt" 2>/dev/null | sed "s/^/$CAP page=$PR /" || echo "$CAP page=$PR 결과 없음"
   done

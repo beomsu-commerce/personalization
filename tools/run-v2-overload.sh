@@ -2,8 +2,8 @@
 # #316 X2 — 무거워진 v2 모델 앞에서 백엔드가 버티나. 판정 기준은 personalization/docs/genpage-v2/BACKEND.md
 # X2 절에 측정 전에 적었다.
 #
-#   ./gradlew -p commerce bootJar
-#   PY=/path/to/genpage-venv/bin/python CKPT=<.../genpage2/<mode>/ckpt/<이름>> bash tools/run-v2-overload.sh
+#   (cd "$BACKEND_DIR" && ./gradlew -p commerce bootJar)
+#   BACKEND_DIR=/path/to/backend PY=/path/to/genpage-venv/bin/python CKPT=<.../genpage2/<mode>/ckpt/<이름>> bash tools/run-v2-overload.sh
 #
 # 1) v2 모델 서버 용량: 닫힌 루프 동시성 1 · 2 · 4 (`/recommend`, `/page` prefix 2)
 # 2) 그 용량(C = 동시성 4 처리량)의 0.5 · 1.0 · 1.5 · 2.0 배 부하에서
@@ -13,12 +13,15 @@
 # 모델 서버가 MPS 를 쓰면 학습과 섞여 숫자가 흔들린다 — B 학습이 끝나 GPU 가 빈 뒤에 돌린다.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+. tools/lib/peer-repo.sh
 
 PY=${PY:?GenPage 가상환경의 python 경로를 PY 로 준다}
-export GENPAGE_DATA=${GENPAGE_DATA:-personalization/data}
+require_backend_overload
+export GENPAGE_DATA=$(abs_path "${GENPAGE_DATA:-personalization/data}")
 MODE=${MODE:-validate}
 CKPT=${CKPT:?GenPage v2 체크포인트 디렉터리를 CKPT 로 준다($GENPAGE_DATA/hm/model/genpage2/$MODE/ckpt/<이름>)}
 OUT=${OUT:-personalization/docs/runs/20260925-v2-overload}
+OUT=$(abs_path "$OUT")   # backend 스크립트에 넘기므로 절대 경로로 바꾼다
 BASELINE=${BASELINE:-personalization/docs/runs/20260924-overload-real-model}
 mkdir -p "$OUT"
 ITEMS="$(cd "$OUT" && pwd)/activity-items.json"
@@ -58,11 +61,11 @@ for PAIR in admission-observed:ADMISSION unbounded:UNBOUNDED; do
   echo "-- $LABEL ($POLICY)"
   POLICIES="$POLICY" ADMISSION_ESTIMATE=OBSERVED MODEL_KIND=genpage MODEL_URL="$MODEL_URL" \
     ACTIVITY_ITEMS="$ITEMS" RATES="$RATES" OUT_DIR="$OUT/$LABEL" \
-    bash tools/run-inference-overload.sh
+    bash "$BACKEND_DIR/tools/run-inference-overload.sh"
 done
 
 mkdir -p "$OUT/raw"
 grep -h '^\[' "$OUT"/*/raw/summary.txt > "$OUT/raw/summary.txt" || true
-python3 tools/degradation_report.py "$OUT/raw" | tee "$OUT/summary-table.md"
+python3 "$BACKEND_DIR/tools/degradation_report.py" "$OUT/raw" | tee "$OUT/summary-table.md"
 python3 tools/overload_real_model_report.py "$OUT" --baseline "$BASELINE" | tee "$OUT/report-table.md"
 echo "== 원자료: $OUT"

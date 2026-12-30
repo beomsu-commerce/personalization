@@ -2,13 +2,14 @@
 # S2(#455) 결합 방식을 앱 홈 2쪽에 기능 플래그로 붙였을 때의 검증 · 지연 측정 실행기.
 # 설계 · 판정은 personalization/docs/genpage-v2/BACKEND.md "S2" 절(측정 전에 고정).
 #
-#   PY=/path/to/genpage-venv/bin/python bash tools/run-s2.sh
+#   BACKEND_DIR=/path/to/backend PY=/path/to/genpage-venv/bin/python bash tools/run-s2.sh
+#   JAR 과 MAIN_JAR 를 직접 주거나 JAR 을 주고 M4=0 이면 BACKEND_DIR 은 필요 없다.
 #
 # 전제: compose 의 mysql(3306)·redis 가 떠 있고, personalization/data 에 H&M 데이터 · 저장된
 # GenPage 모델(–ckpt)·점수(–scores), 그리고 products/stock 이 적재돼 있다. 모델 서버(18868) →
 # 앱 bootJar · 기동(18090) → 계정 시드 → M1 → M2 → M3 → M4 순서로 돌려
 # personalization/docs/runs/<날짜>-s2-app/ 에 남기고, 끝나면 앱 · 모델 서버를 끈다. 이미 있는
-# 결과는 건너뛴다. M4 는 origin/main 의 별도 작업 트리를 만들어 앱 jar 를 두 번 띄운다.
+# 결과는 건너뛴다. M4 는 backend 저장소 main 의 별도 작업 트리를 만들어 앱 jar 를 두 번 띄운다.
 #
 # **앱 설정**: M2 · M3 · M4 는 실제로 나갈 앱 기본 설정(모델 타임아웃 300ms · page-capacity
 # shared)으로 잰다. M1(앱 = 서버 대조)만은 타임아웃 대체가 섞이지 않게 긴 타임아웃(M1_TIMEOUT)을
@@ -16,6 +17,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 ROOT=$(pwd)
+. tools/lib/peer-repo.sh
 
 PY=${PY:?GenPage 가상환경의 python 경로를 PY 로 준다}
 export GENPAGE_DATA=${GENPAGE_DATA:-$ROOT/personalization/data}
@@ -27,8 +29,8 @@ PORT=${PORT:-18090}; BASE="http://localhost:$PORT"
 MODEL_PORT=${MODEL_PORT:-18868}; MODEL_URL="http://127.0.0.1:$MODEL_PORT"
 CKPT=${CKPT:-$GENPAGE_DATA/hm/model/genpage2/final/ckpt/f-base-full-1ep}
 SCORES=${SCORES:-$GENPAGE_DATA/hm/runs-archive/20260929-v2-d3-page/final/scores.json.gz}
-JAR=${JAR:-$ROOT/commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar}
-MAIN_WT=${MAIN_WT:-$(dirname "$ROOT")/wt-s2-main}
+JAR=${JAR:-}
+MAIN_WT=$(abs_path "${MAIN_WT:-$(dirname "$ROOT")/wt-s2-main}")
 MAIN_JAR=${MAIN_JAR:-$MAIN_WT/commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar}
 JAVA=${JAVA:-"$(/usr/libexec/java_home -v 21)/bin/java"}
 
@@ -45,6 +47,22 @@ APP_SETTINGS_NOTE=${APP_SETTINGS_NOTE:-"앱 기본 설정 (모델 타임아웃 $
 BENCH="$PY $ROOT/tools/s2_app_bench.py"
 
 note() { echo "== $* $(date +%H:%M)" | tee -a "$OUT/progress.txt"; }
+
+# backend 저장소가 필요한 경우: 앱 jar 를 직접 주지 않았거나, M4 의 main jar 를 새로 만들어야 할 때.
+M4_BUILD=0
+[ "${M4:-1}" = "1" ] && [ ! -f "$OUT/m4.json" ] && [ ! -f "$MAIN_JAR" ] && M4_BUILD=1
+if [ -z "$JAR" ] && [ -n "${BACKEND_DIR:-}" ] && [ -f "$BACKEND_DIR/commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar" ]; then
+  require_peer BACKEND_DIR beomsu-commerce/backend commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar
+  JAR="$BACKEND_DIR/commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar"
+elif [ -z "$JAR" ] || [ ! -f "$JAR" ]; then   # jar 를 여기서 만든다
+  require_peer BACKEND_DIR beomsu-commerce/backend gradlew commerce
+  JAR=${JAR:-$BACKEND_DIR/commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar}
+fi
+if [ "$M4_BUILD" = "1" ]; then
+  require_peer BACKEND_DIR beomsu-commerce/backend gradlew commerce .git
+  [ ! -d "$MAIN_WT" ] || [ -d "$MAIN_WT/commerce" ] || {
+    echo "MAIN_WT=$MAIN_WT 는 backend 작업 트리가 아니다. 다른 경로를 MAIN_WT 로 준다" >&2; exit 1; }
+fi
 
 for f in $CKPT $SCORES; do
   [ -e "$f" ] || { note "입력이 없다: $f"; exit 1; }
@@ -96,7 +114,7 @@ start_model() {
 }
 
 # --- 0. 앱 jar ---
-[ -f "$JAR" ] || { note "앱 bootJar"; ./gradlew -p commerce bootJar || { note "bootJar 실패"; exit 1; }; }
+[ -f "$JAR" ] || { note "앱 bootJar"; "$BACKEND_DIR/gradlew" -p "$BACKEND_DIR/commerce" bootJar || { note "bootJar 실패"; exit 1; }; }
 
 # --- 1. 표본 · 계정 · 매핑 ---
 if [ ! -f "$OUT/sample.json" ]; then
@@ -157,12 +175,12 @@ for SETTING in RULE OFF; do
   fi
 done
 
-# --- 5. M4 OFF 회귀 — origin/main jar 와 이 브랜치 jar (앱 기본 설정) ---
+# --- 5. M4 OFF 회귀 — backend main jar 와 이 브랜치 jar (앱 기본 설정) ---
 if [ "$M4" = "1" ] && [ ! -f "$OUT/m4.json" ]; then
   note "M4 — main 작업 트리 준비"
   if [ ! -f "$MAIN_JAR" ]; then
-    [ -d "$MAIN_WT" ] || git worktree add "$MAIN_WT" main || { note "worktree 생성 실패"; exit 1; }
-    ./gradlew -p "$MAIN_WT/commerce" bootJar || { note "main bootJar 실패"; exit 1; }
+    [ -d "$MAIN_WT" ] || git -C "$BACKEND_DIR" worktree add --detach "$MAIN_WT" main || { note "worktree 생성 실패"; exit 1; }
+    "$BACKEND_DIR/gradlew" -p "$MAIN_WT/commerce" bootJar || { note "main bootJar 실패"; exit 1; }
   fi
   note "M4 — main jar (OFF)"
   start_app "$MAIN_JAR" OFF "$OUT/app-m4-main.log" || exit 1

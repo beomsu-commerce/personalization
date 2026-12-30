@@ -2,19 +2,22 @@
 # X6(#353) — 2쪽 부하가 v2 /page 용량(Cp)을 넘을 때 자리 공유(#271)가 1쪽 추천 행을 지키나.
 # 판정 기준은 personalization/docs/genpage-v2/BACKEND.md X6 절에 측정 전에 적었다.
 #
-#   ./gradlew -p commerce bootJar
-#   PY=/path/to/genpage-venv/bin/python CKPT=<.../genpage2/validate/ckpt/b-base-full> bash tools/run-v2-page-overload.sh
+#   (cd "$BACKEND_DIR" && ./gradlew -p commerce bootJar)
+#   BACKEND_DIR=/path/to/backend PY=/path/to/genpage-venv/bin/python CKPT=<.../genpage2/validate/ckpt/b-base-full> bash tools/run-v2-page-overload.sh
 #
 # 추천 행은 0.25C 로 고정하고 2쪽을 0.5 · 1.0 · 1.5 Cp 로 올린다. 자리는 shared(기본) 대 none.
 # 자리 설정은 앱 기동 설정이라 run-inference-overload.sh 가 띄우는 앱에 환경변수로 넘긴다.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+. tools/lib/peer-repo.sh
 
 PY=${PY:?GenPage 가상환경의 python 경로를 PY 로 준다}
-export GENPAGE_DATA=${GENPAGE_DATA:-personalization/data}
+require_backend_overload
+export GENPAGE_DATA=$(abs_path "${GENPAGE_DATA:-personalization/data}")
 MODE=${MODE:-validate}
 CKPT=${CKPT:?v2 체크포인트 디렉터리를 CKPT 로 준다}
 OUT=${OUT:-personalization/docs/runs/$(date +%Y%m%d)-v2-x6-page-overload}
+OUT=$(abs_path "$OUT")   # backend 스크립트에 넘기므로 절대 경로로 바꾼다
 mkdir -p "$OUT"
 ITEMS="$(cd "$OUT" && pwd)/activity-items.json"
 export PORT=${PORT:-18091}
@@ -41,7 +44,7 @@ for CAP in $CAPACITIES; do
     APP_RECOMMENDATION_MODEL_PAGE_CAPACITY="$CAP" \
     POLICIES=ADMISSION ADMISSION_ESTIMATE=OBSERVED MODEL_KIND=genpage MODEL_URL="$MODEL_URL" \
       ACTIVITY_ITEMS="$ITEMS" RATES="$REC_RATE" PAGE_RATE="$PR" \
-      OUT_DIR="$OUT/$CAP-page-$PR" bash tools/run-inference-overload.sh
+      OUT_DIR="$OUT/$CAP-page-$PR" bash "$BACKEND_DIR/tools/run-inference-overload.sh"
   done
 done
 

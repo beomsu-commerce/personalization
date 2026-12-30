@@ -5,12 +5,17 @@
 #   Y     /page 가 추천 행과 같은 자리(4)를 쓴다(page-capacity=shared). 추천 행 300/s + 2쪽 1Cp · 2Cp
 #   대조  모델 없이(model.kind=stub) 추천 행 300/s + 2쪽 1Cp — 무너짐이 2쪽의 앱 경로 때문인지 가른다
 #   A′    OBSERVED 150/s(무효 실행의 절반) · 300/s(재현 확인)
+#
+#   BACKEND_DIR=/path/to/backend PY=/path/to/genpage-venv/bin/python bash tools/run-overload-real-model-followup.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
+. tools/lib/peer-repo.sh
 
 PY=${PY:?GenPage 가상환경의 python 경로를 PY 로 준다}
-export GENPAGE_DATA=${GENPAGE_DATA:-personalization/data}
+require_backend_overload
+export GENPAGE_DATA=$(abs_path "${GENPAGE_DATA:-personalization/data}")
 OUT=${OUT:-personalization/docs/runs/$(date +%Y%m%d)-overload-real-model}
+OUT=$(abs_path "$OUT")   # backend 스크립트에 넘기므로 절대 경로로 바꾼다
 ITEMS="$(cd "$OUT" && pwd)/activity-items.json"
 export PORT=${PORT:-18091}
 read -r P1 P2 < <(python3 -c "
@@ -25,11 +30,11 @@ for _ in $(seq 1 120); do curl -sf http://localhost:8765/health >/dev/null 2>&1 
 
 for PR in $P1 $P2; do
   APP_RECOMMENDATION_MODEL_PAGE_CAPACITY=shared POLICIES=ADMISSION ADMISSION_ESTIMATE=OBSERVED MODEL_KIND=genpage \
-    ACTIVITY_ITEMS="$ITEMS" RATES=300 PAGE_RATE="$PR" OUT_DIR="$OUT/Y-shared-page-$PR" bash tools/run-inference-overload.sh
+    ACTIVITY_ITEMS="$ITEMS" RATES=300 PAGE_RATE="$PR" OUT_DIR="$OUT/Y-shared-page-$PR" bash "$BACKEND_DIR/tools/run-inference-overload.sh"
 done
 POLICIES=ADMISSION ADMISSION_ESTIMATE=OBSERVED MODEL_KIND=stub ACTIVITY_ITEMS="$ITEMS" RATES=300 PAGE_RATE="$P1" \
-  OUT_DIR="$OUT/control-stub-page-$P1" bash tools/run-inference-overload.sh
+  OUT_DIR="$OUT/control-stub-page-$P1" bash "$BACKEND_DIR/tools/run-inference-overload.sh"
 POLICIES=ADMISSION ADMISSION_ESTIMATE=OBSERVED MODEL_KIND=genpage ACTIVITY_ITEMS="$ITEMS" RATES="150 300" \
-  OUT_DIR="$OUT/A-OBSERVED-rerun" bash tools/run-inference-overload.sh
+  OUT_DIR="$OUT/A-OBSERVED-rerun" bash "$BACKEND_DIR/tools/run-inference-overload.sh"
 
 python3 tools/overload_real_model_report.py "$OUT" | tee "$OUT/report-table.md"

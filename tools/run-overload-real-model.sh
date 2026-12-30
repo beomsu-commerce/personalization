@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 과부하 게이트를 실제 GenPage 모델 서버로 다시 잰다(#271). 판정 기준은 이슈에 측정 전에 적었다.
 #
-#   PY=/path/to/genpage-venv/bin/python bash tools/run-overload-real-model.sh
+#   BACKEND_DIR=/path/to/backend PY=/path/to/genpage-venv/bin/python bash tools/run-overload-real-model.sh
 #
 # 모델 서버는 기본값이 v1 이다(#316 에서 매개변수화했다) — MODEL_CMD · MODEL_URL · MODEL_VOCAB 로 바꾼다.
 #
@@ -11,10 +11,13 @@
 # 전제: compose 의 mysql·redis 가 떠 있고, personalization/data 에 H&M 데이터와 저장된 GenPage 모델이 있다.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+. tools/lib/peer-repo.sh
 
 PY=${PY:?GenPage 가상환경의 python 경로를 PY 로 준다}
-export GENPAGE_DATA=${GENPAGE_DATA:-personalization/data}
+require_backend_overload
+export GENPAGE_DATA=$(abs_path "${GENPAGE_DATA:-personalization/data}")
 OUT=${OUT:-personalization/docs/runs/$(date +%Y%m%d)-overload-real-model}
+OUT=$(abs_path "$OUT")   # backend 스크립트에 넘기므로 절대 경로로 바꾼다
 mkdir -p "$OUT"
 ITEMS="$(cd "$OUT" && pwd)/activity-items.json"
 export PORT=${PORT:-18091}
@@ -45,12 +48,12 @@ echo "== 추천 행 $REC_RATES /s · 2쪽 1Cp=$P1 2Cp=$P2 /s"
 for EST in ${ESTIMATES:-CONFIGURED OBSERVED}; do
   POLICIES=ADMISSION ADMISSION_ESTIMATE=$EST MODEL_KIND=genpage MODEL_URL="$MODEL_URL" \
     ACTIVITY_ITEMS="$ITEMS" RATES="$REC_RATES" \
-    OUT_DIR="$OUT/A-$EST" bash tools/run-inference-overload.sh
+    OUT_DIR="$OUT/A-$EST" bash "$BACKEND_DIR/tools/run-inference-overload.sh"
 done
 for PR in $P1 $P2; do
   POLICIES=ADMISSION ADMISSION_ESTIMATE=OBSERVED MODEL_KIND=genpage MODEL_URL="$MODEL_URL" \
     ACTIVITY_ITEMS="$ITEMS" RATES=300 PAGE_RATE="$PR" \
-    OUT_DIR="$OUT/B-page-$PR${B_SUFFIX:-}" bash tools/run-inference-overload.sh
+    OUT_DIR="$OUT/B-page-$PR${B_SUFFIX:-}" bash "$BACKEND_DIR/tools/run-inference-overload.sh"
 done
 
 python3 tools/overload_real_model_report.py "$OUT" | tee "$OUT/report-table.md"

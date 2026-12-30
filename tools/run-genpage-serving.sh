@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # GenPage 서빙 실측(#238). 모델 서버를 띄워 직접 재고, 앱을 붙여 홈 2쪽을 규칙 행과 비교한다.
-#   GENPAGE_PY=<torch 가 있는 python> GENPAGE_DATA=personalization/data bash tools/run-genpage-serving.sh
+#   BACKEND_DIR=/path/to/backend GENPAGE_PY=<torch 가 있는 python> GENPAGE_DATA=personalization/data bash tools/run-genpage-serving.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=${GENPAGE_PY:?torch 가 설치된 python 경로}
@@ -9,7 +9,9 @@ PORT=${PORT:-18080}
 MODEL_PORT=${MODEL_PORT:-8765}
 BASE="http://localhost:${PORT}"
 MODEL="http://localhost:${MODEL_PORT}"
-JAR=commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar
+. tools/lib/peer-repo.sh
+require_peer BACKEND_DIR beomsu-commerce/backend commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar
+JAR="$BACKEND_DIR/commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar"
 JAVA="$(/usr/libexec/java_home -v 21)/bin/java"
 OUT=${OUT:-docs/performance/runs/$(date +%Y%m%d)-genpage-serving}
 mkdir -p "$OUT"

@@ -5,8 +5,8 @@
 # 대조한다. 조건마다 앱을 다시 띄우고(설정이 기동 시점에 정해진다), 주입 → (대기) → 홈 1쪽 · 2쪽 → 대조를 한 번씩 돈다.
 # 모델 서버는 한 번만 띄우고 프롬프트 로그 하나를 같이 쓴다 — 대조 도구가 사용자별 호출 구간으로 줄을 가른다.
 #
-# 전제: docker compose up -d mysql redis kafka · ./gradlew -p commerce bootJar
-# 사용: PY=/path/to/genpage-venv/bin/python bash tools/run-x5-replay.sh
+# 전제(backend 저장소에서): docker compose up -d mysql redis kafka · ./gradlew -p commerce bootJar
+# 사용: BACKEND_DIR=/path/to/backend PY=/path/to/genpage-venv/bin/python bash tools/run-x5-replay.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -19,7 +19,9 @@ USERS=${USERS:-20}
 EVENTS=${EVENTS:-12}
 PORT=${PORT:-18090}
 BASE="http://localhost:${PORT}"
-JAR=commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar
+. tools/lib/peer-repo.sh
+require_peer BACKEND_DIR beomsu-commerce/backend tools/inject-activities.py commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar
+JAR="$BACKEND_DIR/commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar"
 JAVA="$(/usr/libexec/java_home -v 21)/bin/java"
 PY=${PY:?개인화 가상환경의 파이썬을 PY 로 준다(pandas · torch)}
 DATA=${GENPAGE_DATA:-personalization/data}
@@ -30,7 +32,6 @@ MODEL_URL="http://localhost:${MODEL_PORT}"
 PROMPTS="$OUT/prompts.jsonl"
 SESSIONS=${SESSIONS:-"OFF RICH"}
 
-[ -f "$JAR" ] || { echo "$JAR 가 없다 — ./gradlew -p commerce bootJar 를 먼저 돌려라"; exit 1; }
 [ -d "$CKPT" ] || { echo "체크포인트가 없다: $CKPT"; exit 1; }
 
 APP=""; MODEL=""
@@ -95,8 +96,8 @@ run_condition() {
   echo "-- $session · $name (transport=$transport delay=${delay}ms ttl=$ttl settle=${settle}s)"
   start_app "$transport" "$delay" "$ttl" "x5-${STAMP}-${session}-${name}" "$session" "$dir/app.log" || return 1
   # shellcheck disable=SC2086
-  python3 tools/inject-activities.py --base "$BASE" --users "$USERS" --events "$EVENTS" \
-    --out "$dir/manifest.json" $inject_extra > "$dir/inject.txt" 2>&1 || true
+  python3 "$BACKEND_DIR/tools/inject-activities.py" --base "$BASE" --users "$USERS" --events "$EVENTS" \
+    --out "$(abs_path "$dir/manifest.json")" $inject_extra > "$dir/inject.txt" 2>&1 || true
   tail -1 "$dir/inject.txt" || true
   [ "$settle" -gt 0 ] && sleep "$settle"
   "$PY" tools/x5_prompt_replay.py --manifest "$dir/manifest.json" --prompt-log "$PROMPTS" \

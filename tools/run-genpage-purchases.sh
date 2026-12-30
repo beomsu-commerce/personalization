@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # GenPage 를 구매 이력으로 서빙할 때의 품질을 앱 경로로 잰다(#254).
 #
-#   PY=/path/to/genpage-venv/bin/python bash tools/run-genpage-purchases.sh
+#   BACKEND_DIR=/path/to/backend PY=/path/to/genpage-venv/bin/python bash tools/run-genpage-purchases.sh
 #
 # 전제: compose 의 mysql·redis 가 떠 있고, personalization/data 에 H&M 데이터와 저장된 GenPage 모델이 있다.
 # 심은 주문은 끝나면 지운다(id 9,100,000,000 이상).
@@ -9,7 +9,9 @@ set -euo pipefail
 
 PY=${PY:?GenPage 가상환경의 python 경로를 PY 로 준다}
 export GENPAGE_DATA=${GENPAGE_DATA:-personalization/data}
-JAR=commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar
+. "$(dirname "$0")/lib/peer-repo.sh"
+require_peer BACKEND_DIR beomsu-commerce/backend commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar
+JAR="$BACKEND_DIR/commerce/build/libs/be-commerce-0.0.1-SNAPSHOT.jar"
 JAVA="$(/usr/libexec/java_home -v 21)/bin/java"
 PORT=${PORT:-18090}; BASE="http://localhost:$PORT"
 OUT=${OUT:-personalization/docs/runs/$(date +%Y%m%d)-genpage-purchases}
