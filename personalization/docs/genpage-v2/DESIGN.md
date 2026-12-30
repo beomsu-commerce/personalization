@@ -9,7 +9,7 @@
 
 ```bash
 PY=/private/tmp/claude-501/genpage-venv/bin/python        # torch 2.14 · pandas · pyarrow · pymysql
-export GENPAGE_DATA=/Users/beomsu/Desktop/pay/personalization/data   # H&M 원본(normalized/*.parquet)과 산출물
+export GENPAGE_DATA=~/Desktop/pay/personalization/data   # H&M 원본(normalized/*.parquet)과 산출물
 cd personalization && $PY -m unittest discover -s genpage2/tests -t .
 cd personalization && $PY -m genpage2.evaluate --mode validate --ckpt ...
 ```

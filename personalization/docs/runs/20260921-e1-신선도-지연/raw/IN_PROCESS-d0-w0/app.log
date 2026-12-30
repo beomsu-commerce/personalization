@@ -8,7 +8,7 @@
 
  :: Spring Boot ::                (v3.4.2)
 
-2026-09-21T05:11:31.073+09:00  INFO 96633 --- [be-commerce] [           main] c.b.becommerce.BeCommerceApplication     : Starting BeCommerceApplication v0.0.1-SNAPSHOT using Java 21.0.9 with PID 96633 (/Users/beomsu/Desktop/pay/build/libs/be-commerce-0.0.1-SNAPSHOT.jar started by beomsu in /Users/beomsu/Desktop/pay)
+2026-09-21T05:11:31.073+09:00  INFO 96633 --- [be-commerce] [           main] c.b.becommerce.BeCommerceApplication     : Starting BeCommerceApplication v0.0.1-SNAPSHOT using Java 21.0.9 with PID 96633 (~/Desktop/pay/build/libs/be-commerce-0.0.1-SNAPSHOT.jar started by beomsu in ~/Desktop/pay)
 2026-09-21T05:11:31.074+09:00  INFO 96633 --- [be-commerce] [           main] c.b.becommerce.BeCommerceApplication     : The following 1 profile is active: "kafka"
 2026-09-21T05:11:31.747+09:00  INFO 96633 --- [be-commerce] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
 2026-09-21T05:11:31.748+09:00  INFO 96633 --- [be-commerce] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.

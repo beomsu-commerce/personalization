@@ -1,12 +1,12 @@
 {
   "mode": "validate",
-  "ckpt": "/Users/beomsu/Desktop/pay/personalization/data/hm/model/genpage2/validate/ckpt/b-base-full",
+  "ckpt": "~/Desktop/pay/personalization/data/hm/model/genpage2/validate/ckpt/b-base-full",
   "args": {
     "mode": "validate",
     "limit": 10000,
-    "scores": "/Users/beomsu/Desktop/pay/personalization/data/hm/runs-archive/20260929-v2-d3-page/validate/scores.json.gz",
+    "scores": "~/Desktop/pay/personalization/data/hm/runs-archive/20260929-v2-d3-page/validate/scores.json.gz",
     "variant": "G-row-thin",
-    "ckpt": "/Users/beomsu/Desktop/pay/personalization/data/hm/model/genpage2/validate/ckpt/b-base-full",
+    "ckpt": "~/Desktop/pay/personalization/data/hm/model/genpage2/validate/ckpt/b-base-full",
     "batch": 256,
     "device": "auto",
     "data_dir": null,
