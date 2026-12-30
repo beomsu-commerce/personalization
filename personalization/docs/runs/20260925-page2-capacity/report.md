@@ -3,7 +3,7 @@
 결론: 홈 2쪽 앱 경로의 용량이 이 머신에서 초당 30건에서 120건으로 올랐다(k6 dropped 0 기준).
 
 - 원인: 2쪽 요청 한 번이 결과에 쓰지 않는 count 쿼리를 최대 10개 돌렸다
-- 판정 기준: [이슈 #284](https://github.com/dj258255/BE-commerce/issues/284)에 측정 전에 적었다
+- 판정 기준: [이슈 #284](https://github.com/beomsu-commerce/backend/issues/284)에 측정 전에 적었다
 
 ## 돌던 쿼리
 

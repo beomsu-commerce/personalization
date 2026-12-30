@@ -504,7 +504,7 @@ G: GenPage 도전
 
 - 판정: 선을 넘지 못했다(선의 83%, v1 보다도 낮다)
 - 규칙대로 다시 고르지 않는다
-- 결정은 [ADR-068](../../../docs/adr/ADR-068-genpage-v2-not-default.md)
+- 결정은 [ADR-068](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-068-genpage-v2-not-default.md)
 
 ### 선 넘기기 순서 5, 2에폭 (2026-09-26 00:55)
 

@@ -1,6 +1,6 @@
 # M7c. 진짜 인기 신호와 되채우기, 신호를 바꾸면 화면이 짧아지고, 채우면 관련도를 낸다. 2026-09-21
 
-> 이슈 [#198](https://github.com/dj258255/BE-commerce/issues/198) ①②. 이 리포트의 판정 기준은
+> 이슈 [#198](https://github.com/beomsu-commerce/backend/issues/198) ①②. 이 리포트의 판정 기준은
 > 측정 전에 이 문서에 적었다(아래 §2). 결과를 보고 기준을 만들지 않았다
 > 원자료: `personalization/docs/runs/20260921-m7c-*/raw/`(커밋 대상, 저장소에 있다)
 

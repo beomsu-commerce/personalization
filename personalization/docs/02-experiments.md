@@ -41,7 +41,7 @@
 - 컨슈머가 못 따라오는 구간에서는 대기가 무력
   - 지연 300ms에서 200ms를 기다려도 0%
   - 컨텍스트 4.3초 뒤처짐
-- 같은 실험이 전달 방식(KAFKA·IN_PROCESS·IN_REQUEST)도 비교했고, 그 결과로 기본값이 바뀜([ADR-034](../../docs/adr/ADR-034-personalization-context-deployment-unit.md))
+- 같은 실험이 전달 방식(KAFKA·IN_PROCESS·IN_REQUEST)도 비교했고, 그 결과로 기본값이 바뀜([ADR-034](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-034-personalization-context-deployment-unit.md))
 - 위 가설 문장은 결과에 맞춰 고치지 않고 그대로 둠
 
 ## E2. online/offline 컨텍스트 일치 (M2)
@@ -95,7 +95,7 @@
   - 생성 후 확인은 0ms
 - 응답 직전 확인은 생성 후 확인과 위반율이 같았고(둘 다 0.00%) 읽기만 한 번 더 씀
   - 마지막 확인을 늘려도 창은 사라지지 않음
-- 기본값은 `AFTER_GENERATION`([ADR-038](../../docs/adr/ADR-038-constraint-revalidation-timing.md))
+- 기본값은 `AFTER_GENERATION`([ADR-038](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-038-constraint-revalidation-timing.md))
 - 확인 비용은 측정하지 못함
   - 합성 가용성이 너무 싸서 네 정책 모두 +0ms
   - 한계는 리포트에 기재
@@ -116,7 +116,7 @@
   - `AFTER_GENERATION`의 위반율은 1.41%(0.00%에 이르지 못함)
   - 확인이 시간을 쓰므로 마지막 확인과 계기 사이에 간격이 생김
 - 기본값 `AFTER_GENERATION` 유지
-- 제약 원천을 실제 재고로 이은 경계와 대가: [ADR-039](../../docs/adr/ADR-039-constraint-source-real-stock.md)
+- 제약 원천을 실제 재고로 이은 경계와 대가: [ADR-039](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-039-constraint-source-real-stock.md)
 
 ## E5. 생성 범위·계산 예산 (M5)
 

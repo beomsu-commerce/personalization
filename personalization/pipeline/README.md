@@ -24,7 +24,7 @@ ALS_EXCLUDE_SEEN=1 personalization/.venv/bin/python personalization/pipeline/tra
 - `train_als.py`는 채점기를 따로 만들지 않고 `features_hm.py`의 `split`·`map_at_k`를 import해 사용
   - 새로 만들면 기준선과의 비교가 성립하지 않기 때문
 - 결과: [리포트](../docs/runs/hm-als-report.md)
-  - 기준선을 넘지 못해 모델을 넣지 않음([ADR-048](../../docs/adr/ADR-048-als-model-not-adopted.md))
+  - 기준선을 넘지 못해 모델을 넣지 않음([ADR-048](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-048-als-model-not-adopted.md))
 - 데이터는 `personalization/data/`에 쌓이고 커밋하지 않음(.gitignore)
 - 리포트만 `personalization/docs/runs/`에 남음
 

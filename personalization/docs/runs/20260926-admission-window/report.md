@@ -1,9 +1,9 @@
 # 과부하 게이트의 관측 창 길이 (#339)
 
-- 배경: [ADR-065](../../../../docs/adr/ADR-065-admission-by-observed-throughput.md)는 게이트가 최근 2초에 끝난 모델 호출 수로 대기를 추정하게 했음
+- 배경: [ADR-065](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-065-admission-by-observed-throughput.md)는 게이트가 최근 2초에 끝난 모델 호출 수로 대기를 추정하게 했음
   - ADR 의 기록: "용량이 갑자기 바뀌면 2초 동안은 옛 처리량으로 판단한다. 재지 않았다"
 - 방법: 모델 용량을 10초마다 두 배 ↔ 절반으로 바꾸며 창 0.5 · 2 · 8초를 측정
-- 예측과 판정 기준: [이슈 #339](https://github.com/dj258255/BE-commerce/issues/339)에 측정 전에 적음
+- 예측과 판정 기준: [이슈 #339](https://github.com/beomsu-commerce/backend/issues/339)에 측정 전에 적음
 
 결론:
 

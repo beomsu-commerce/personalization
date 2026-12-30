@@ -5,8 +5,8 @@
 - 대가는 세션 반영이다
 - 2쪽 첫 행이 방금 본 대분류인 비율이 75% 에서 0% 가 된다
 - 세션을 구매 앞에 붙이는 절충(V2)은 두 기준을 모두 못 넘었다
-- 판정 기준은 [이슈 #270](https://github.com/dj258255/BE-commerce/issues/270)에 측정 전에 적었다
-- 결정은 [ADR-066](../../../../docs/adr/ADR-066-next-page-follows-purchase-history.md)
+- 판정 기준은 [이슈 #270](https://github.com/beomsu-commerce/backend/issues/270)에 측정 전에 적었다
+- 결정은 [ADR-066](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-066-next-page-follows-purchase-history.md)
 
 ## 방법
 

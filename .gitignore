@@ -1,0 +1,73 @@
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Logs
+*.log
+# 장애 원인 분석 평가용 코퍼스는 예외다. 실제로 장애를 일으켜 받은 표본이고
+# 이게 없으면 docs/19 의 수치를 저장소에서 재현할 수 없다(IncidentAnalysisEvalTest).
+!commerce/src/test/resources/incident-logs/*.log
+# 개인화 실험의 앱 로그도 같은 이유로 남긴다 — 리포트가 그 로그를 근거로 인용한다
+# (예: Docker VM 의 fsync 지연으로 단일 INSERT 가 320ms 걸린 기록. 없으면 그 수치를 확인할 수 없다).
+!personalization/docs/runs/**/*.log
+
+# Env
+.env
+
+# 구직용 리서치 문서는 별도 관리(gitblog/pay-research). 코드 레포에는 두지 않는다.
+docs/01-채용공고-분석.md
+docs/07-포트폴리오-차별화-면접대비.md
+docs/08-확장기능-심화.md
+docs/06-구현-로드맵.md
+
+# 로컬 작업 로드맵·지원 서류 (커밋 금지)
+ROADMAP.local.md
+ROADMAP-MSA.local.md
+지원서-*.local.md
+HANDOFF.local.md
+평가기준.local.md
+.playwright-mcp/
+.toss-test-key
+.toss-test-card
+
+# bench 실행 산출물 — 환경마다 다르므로 커밋하지 않는다
+docs/performance/runs/
+narrative-preferences.csv
+
+# FDS 파이썬 대조 학습기의 가상환경. 산출물(build/fds)은 build 아래라 이미 무시된다.
+tools/fds/.venv/
+
+# 개인화 데이터·파이프라인 산출물 (커밋 금지)
+personalization/data/
+personalization/pipeline/.venv/
+personalization/.venv/
+.venv-genpage
+# 심볼릭 링크로 둘 때가 있다 — 슬래시 붙은 규칙은 링크를 못 막는다
+personalization/data
+personalization/.venv
+personalization/pipeline/__pycache__/
+__pycache__/
+
+# 고객 id 가 든 실험 산출물 (H&M 재배포 금지, personalization/docs/runs/README.md)
+personalization/docs/runs/**/*-eval-[0-9]*.json*
+personalization/docs/runs/**/*-eval-[0-9]*.log.gz
+personalization/docs/runs/**/*-final-[0-9]*.json*
+personalization/docs/runs/**/*-final-[0-9]*.log.gz
+personalization/docs/runs/**/B-*.json*
+personalization/docs/runs/**/G-*.json*
+personalization/docs/runs/**/H-*.json*
+personalization/docs/runs/**/T3-[0-9]*.json*
+personalization/docs/runs/**/pages.json*
+personalization/docs/runs/**/scores.json*
+personalization/docs/runs/*-s2-app/m1.json
+personalization/docs/runs/**/sample.json
+personalization/docs/runs/**/accounts.json
+
+# 개인 메모
+*.local.md

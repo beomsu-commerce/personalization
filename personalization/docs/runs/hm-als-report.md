@@ -9,7 +9,7 @@
   - 가장 높은 구성이 0.007608 로 3.1배 모자람
 - 인기(`popular_recent7d` 0.008748)보다도 낮음
 - 이 모델은 넣지 않음
-  - 결정은 [ADR-048](../../../docs/adr/ADR-048-als-model-not-adopted.md)
+  - 결정은 [ADR-048](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-048-als-model-not-adopted.md)
 
 ## 설정
 

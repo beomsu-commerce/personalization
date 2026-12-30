@@ -4,7 +4,7 @@
 - 1KB 를 압축해도 한 번의 넣고 읽기 p95 는 NONE 의 1.06배였고, 연산당 CPU 는 여섯 칸 중 다섯에서 SNAPPY 가 낮고 한 칸은 같았다
 - 그리고 동시성이 오르자 압축의 이득이 오히려 커졌다
 - 판정 기준은
-[이슈 #266](https://github.com/dj258255/BE-commerce/issues/266)에 측정 전에 적었다
+[이슈 #266](https://github.com/beomsu-commerce/backend/issues/266)에 측정 전에 적었다
 
 - E6(ADR-041)은 한 스레드로 쟀다
 - 압축은 CPU 를 쓰는 일이라, 요청이 동시에 몰리면 압축끼리 CPU 를 다툰다

@@ -1,0 +1,26 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request: { branches: [main] }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+permissions: { contents: read }
+jobs:
+  test:
+    name: unittest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install
+        run: |
+          pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r personalization/serving/requirements.txt -r personalization/requirements-genpage2.txt
+      - name: genpage2
+        working-directory: personalization
+        run: python -m unittest discover -s genpage2/tests -t .
+      - name: taobao
+        working-directory: personalization
+        run: python -m unittest discover -s taobao/tests -t .
+      - name: Check doc links
+        run: python3 tools/check_doc_links.py

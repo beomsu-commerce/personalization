@@ -1,9 +1,9 @@
 # SNAPPY 와 LZ4 의 구현별 비용 (#346)
 
-- 배경: [ADR-041](../../../../docs/adr/ADR-041-cache-compression-threshold.md)은 캐시 값 압축 코덱으로 SNAPPY 를 선택
+- 배경: [ADR-041](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-041-cache-compression-threshold.md)은 캐시 값 압축 코덱으로 SNAPPY 를 선택
   - 앱 안 측정에서 500KB CPU 가 SNAPPY 242ms 대 LZ4 359ms(500왕복, +48%)로 교과서 순서와 반대
   - ADR 의 기록: "왜 뒤집혔는지는 확인하지 못했다"
-- 예측과 판정 기준: [이슈 #346](https://github.com/dj258255/BE-commerce/issues/346)에 측정 전에 적음
+- 예측과 판정 기준: [이슈 #346](https://github.com/beomsu-commerce/backend/issues/346)에 측정 전에 적음
   - 추가 측정 둘도 측정 전에 댓글로 적음
 
 결론:

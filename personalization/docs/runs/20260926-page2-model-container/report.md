@@ -1,9 +1,9 @@
 # 모델 서버 컨테이너 분리와 2쪽 자리 정책 (#342)
 
-- 배경: [ADR-067](../../../../docs/adr/ADR-067-genpage-page-shares-capacity.md)의 다시 볼 조건
+- 배경: [ADR-067](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-067-genpage-page-shares-capacity.md)의 다시 볼 조건
   - "모델 서버를 앱과 다른 머신에 두면 2쪽 부하를 모델이 포화하는 데까지 올려 자리 없음 대 공유를 다시 잰다."
 - 문제: [#284](../20260925-page2-capacity/report.md)는 앱 · MySQL · k6 · 모델이 한 맥의 CPU 를 나눠 써서 자리 없음(none)이 무너진 이유가 모델 포화인지 CPU 경합인지 가르지 못함
-- 예측과 판정 기준: [이슈 #342](https://github.com/dj258255/BE-commerce/issues/342)에 측정 전에 적음
+- 예측과 판정 기준: [이슈 #342](https://github.com/beomsu-commerce/backend/issues/342)에 측정 전에 적음
 
 결론:
 
@@ -21,7 +21,7 @@
   - 앱 · k6 는 맥에서 실행
 - 컨테이너 모델의 용량을 먼저 측정(`tools/genpage_capacity.py`, 20초씩): 추천 행 C 82.5/s, 2쪽 Cp 8.9/s
   - 맥 원생(추천 행 약 1,000/s)보다 한참 작음
-- 측정 전에 설계를 비율로 변환([이슈 댓글](https://github.com/dj258255/BE-commerce/issues/342#issuecomment-5841202273))
+- 측정 전에 설계를 비율로 변환([이슈 댓글](https://github.com/beomsu-commerce/backend/issues/342#issuecomment-5841202273))
   - 추천 행 40/s(0.5C), 2쪽 9 · 18/s(1Cp · 2Cp)
   - #284 는 추천 행이 C 의 15%
 - ADMISSION · OBSERVED · 60초 · 조건마다 모델 컨테이너를 새로 띄움

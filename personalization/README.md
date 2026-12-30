@@ -28,9 +28,9 @@ BE-commerce의 개인화 시스템입니다. 모델 품질을 겨루는 프로�
   - 실험 E1~E6과 홈 조립(M7)을 실측으로 닫음
   - 마일스톤 M0~M12 완료([ROADMAP.md](ROADMAP.md))
 - 모델
-  - ALS는 기준선을 넘지 못해 넣지 않음([ADR-048](../docs/adr/ADR-048-als-model-not-adopted.md))
-  - GenPage 소형 모델은 서빙 경로까지 연결했지만 기본값은 꺼 둠([ADR-053](../docs/adr/ADR-053-genpage-mini-not-default.md) · [ADR-060](../docs/adr/ADR-060-genpage-serves-purchases.md))
-  - 켤지는 A/B로 판정하고, 그 기반은 합성 사용자로만 검증함([ADR-061](../docs/adr/ADR-061-ab-assignment-and-attribution.md))
+  - ALS는 기준선을 넘지 못해 넣지 않음([ADR-048](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-048-als-model-not-adopted.md))
+  - GenPage 소형 모델은 서빙 경로까지 연결했지만 기본값은 꺼 둠([ADR-053](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-053-genpage-mini-not-default.md) · [ADR-060](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-060-genpage-serves-purchases.md))
+  - 켤지는 A/B로 판정하고, 그 기반은 합성 사용자로만 검증함([ADR-061](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-061-ab-assignment-and-attribution.md))
 - 진행 중
   - GenPage v2(`genpage2/`, [docs/genpage-v2](docs/genpage-v2/))
   - 원문 구성 요소를 데이터가 허락하는 범위까지 옮기고 두 발견을 다시 측정
@@ -39,7 +39,7 @@ BE-commerce의 개인화 시스템입니다. 모델 품질을 겨루는 프로�
   - `web/`는 이전 정적 화면
 - M12 이후의 결정(모델 서빙·과부하 재측정·홈 다음 쪽 입력 등)
   - ROADMAP 표에 아직 행이 없음
-  - [ADR](../docs/adr/) 053 이후와 [트러블슈팅 기록](../docs/TROUBLESHOOTING-LOG.md)이 기록
+  - [ADR](https://github.com/beomsu-commerce/backend/tree/main/docs/adr) 053 이후와 [트러블슈팅 기록](https://github.com/beomsu-commerce/backend/blob/main/docs/TROUBLESHOOTING-LOG.md)이 기록
 
 ## 문서
 

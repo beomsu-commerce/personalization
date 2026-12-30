@@ -1,7 +1,7 @@
 # GenPage 최소형: 학습·채점·서빙 실측 (#238)
 
-- 판정 기준: [이슈 #238](https://github.com/dj258255/BE-commerce/issues/238)에 측정 전에 적음
-- 결정: [ADR-053](../../../docs/adr/ADR-053-genpage-mini-not-default.md)
+- 판정 기준: [이슈 #238](https://github.com/beomsu-commerce/backend/issues/238)에 측정 전에 적음
+- 결정: [ADR-053](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-053-genpage-mini-not-default.md)
 
 ## 구성
 
@@ -191,7 +191,7 @@ GENPAGE_PY=.venv-genpage/bin/python bash tools/run-genpage-serving.sh
   - 주문 모듈이 사용자별 최근 구매를 내주게 함(`PurchaseHistoryFacts`)
   - 추천이 그것을 모델 입력으로 받게 함(`app.recommendation.history-source=purchases`)
   - 재구매 우선 혼합도 서빙 경로에 넣음(`app.recommendation.repeat-first=true`)
-- 판정 기준: [이슈 #254](https://github.com/dj258255/BE-commerce/issues/254)에 측정 전에 적음
+- 판정 기준: [이슈 #254](https://github.com/beomsu-commerce/backend/issues/254)에 측정 전에 적음
 
 방법
 

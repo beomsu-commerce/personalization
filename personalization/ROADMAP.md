@@ -54,7 +54,7 @@
   - E2-f 창 집계
 - 기본 전달 방식은 네 번 바뀌어 지금은 `IN_PROCESS`
   - 매번 측정이 이유를 줌
-  - 근거: [ADR-034](../docs/adr/ADR-034-personalization-context-deployment-unit.md) · [ADR-035](../docs/adr/ADR-035-order-tolerant-context-merge.md) · [ADR-036](../docs/adr/ADR-036-context-window-aggregate.md)
+  - 근거: [ADR-034](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-034-personalization-context-deployment-unit.md) · [ADR-035](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-035-order-tolerant-context-merge.md) · [ADR-036](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-036-context-window-aggregate.md)
 
 ### M3
 
@@ -62,7 +62,7 @@
 - E3 측정: [리포트](docs/runs/20260921-e3-과부하-degradation/report.md)
   - 정책은 coverage를 사지 못함(세 정책 차이 ±0.3%p)
   - 정책이 사는 것은 지연(같은 coverage에서 p95 160 / 320 / 454ms)
-- 기본값은 `ADMISSION`([ADR-037](../docs/adr/ADR-037-overload-admission-policy.md))
+- 기본값은 `ADMISSION`([ADR-037](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-037-overload-admission-policy.md))
 
 ### M4
 
@@ -72,13 +72,13 @@
   - 생성 전 스냅샷 54ms = 모델 지연, 생성 후 확인 0ms
   - 응답 직전 확인은 생성 후 확인과 위반율이 같고 읽기만 한 번 더 씀
   - 마지막 확인을 늘려도 창은 사라지지 않음
-- 기본값은 `AFTER_GENERATION`([ADR-038](../docs/adr/ADR-038-constraint-revalidation-timing.md))
+- 기본값은 `AFTER_GENERATION`([ADR-038](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-038-constraint-revalidation-timing.md))
 - 후속 E4-b 완료: [리포트](docs/runs/20260921-e4b-제약-재검증-실재고/report.md)
   - 품절 집합 크기를 6/24로 고정해 위반율 순서를 정책 효과로 읽을 수 있게 함(통제 100%)
   - 제약 원천을 실제 `stock` 테이블로 바꿔 확인 비용을 처음 측정
   - 읽기 1회 ≈ 3~4ms
   - `AT_GENERATION_START`(미리 읽기)와 `AFTER_GENERATION`은 비용이 같고 창만 다름(58ms vs 3ms)
-  - 대가: [ADR-039](../docs/adr/ADR-039-constraint-source-real-stock.md)
+  - 대가: [ADR-039](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-039-constraint-source-real-stock.md)
 
 ### M5
 
@@ -89,7 +89,7 @@
   - 도착률 고정 시 대가는 coverage(80req/s에서 94.4% → 44.4% → 21.5%)
   - 예산은 모델이 소비: 모델 경로에서 추론이 88.6~98.9%
 - 품질(페이지 일관성)은 측정하지 않아 비싼 쪽을 켤 근거가 없음
-- 기본값은 `RANKING`([ADR-040](../docs/adr/ADR-040-generation-scope-and-budget.md))
+- 기본값은 `RANKING`([ADR-040](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-040-generation-scope-and-budget.md))
 - 남은 것: 일관성 측정 방법(생기면 앞부분 AR의 최적 K 계산 가능)
 
 ### M6
@@ -105,7 +105,7 @@
 - 압축은 아직 켜지 않음
   - 컨텍스트 캐시는 Lua가 값을 읽어 병합하므로 압축 불가
   - 첫 적용 자리는 M7 홈 컴포저 결과 캐시
-  - 근거: [ADR-041](../docs/adr/ADR-041-cache-compression-threshold.md)
+  - 근거: [ADR-041](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-041-cache-compression-threshold.md)
 
 ### M7
 
@@ -132,7 +132,7 @@
     - 퍼뜨리던 것을 진짜 인기로 바꾸니 화면이 −18.4% 짧아짐(더 좋은 신호가 더 짧은 화면을 만듦)
     - 되채우기가 그중 +12.6%를 되삼
   - ③ 노출 기록 보존
-  - 판단: [ADR-045](../docs/adr/ADR-045-real-popularity-and-refill.md)
+  - 판단: [ADR-045](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-045-real-popularity-and-refill.md)
 - 남은 것: 모델 행의 되채우기(E5 축) · `all_time` 창 · 깊이 3 이상 · 품질(온라인 A/B)
 
 ### M8
@@ -148,14 +148,14 @@
 - 서사 재정렬(#141·#145)
 - 저장소를 영역으로 재배치(#142)하고 경로·CI·문서 정합(#144)
 - 블로그를 BE-commerce로 정렬(#143)
-- 구조 결정: [ADR-049](../docs/adr/ADR-049-repo-layout-by-area.md)
+- 구조 결정: [ADR-049](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-049-repo-layout-by-area.md)
 
 ### M10
 
 - 정적 프론트를 `apps/web`(Next.js)로 이관(#158·#159)
 - 계약 fixture는 한 벌만 두고 양쪽이 공유
 - 백엔드가 붙기 전까지 `/stub`이 그 계약을 HTTP로 서빙(지연·실패 주입 가능)
-- 결정과 대가: [ADR-032](../docs/adr/ADR-032-frontend-nextjs-adoption.md)
+- 결정과 대가: [ADR-032](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-032-frontend-nextjs-adoption.md)
 - 남은 것: 정적 프론트 제거
 
 ### M11
@@ -164,8 +164,8 @@
 - 리뷰·평점(#168) · 이미지 전량 수집(#173) · 검색 엔진 비교(#172)
 - 검색 엔진은 도입하지 않기로 결정
   - 300ms 초과의 원인은 포화였고 집계 비용은 원인이 아니었음
-  - 근거: [ADR-044](../docs/adr/ADR-044-no-search-engine-yet.md)
-- 리뷰는 합성으로 작성하고 집계하지 않음([ADR-046](../docs/adr/ADR-046-synthetic-reviews.md))
+  - 근거: [ADR-044](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-044-no-search-engine-yet.md)
+- 리뷰는 합성으로 작성하고 집계하지 않음([ADR-046](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-046-synthetic-reviews.md))
 
 ### M12
 
@@ -175,7 +175,7 @@
 - 추천 모델 교체 판단(#217)
   - 모델은 넣지 않음
   - MAP@12 0.007608로 기준선 `repeat_last` 0.023354를 넘지 못함
-  - 근거: [ADR-048](../docs/adr/ADR-048-als-model-not-adopted.md)
+  - 근거: [ADR-048](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-048-als-model-not-adopted.md)
 
 ## 의도적으로 하지 않은 것
 
@@ -185,7 +185,7 @@
 - 모델 품질 최적화
   - 모델은 교체 가능한 dependency이고 목표는 시스템 성질의 측정
   - 측정으로 낸 결론: ALS를 학습해 같은 하네스로 측정한 MAP@12가 0.007608로, 기준선 `repeat_last` 0.023354의 3분의 1
-  - 근거: [리포트](docs/runs/hm-als-report.md) · [ADR-048](../docs/adr/ADR-048-als-model-not-adopted.md)
+  - 근거: [리포트](docs/runs/hm-als-report.md) · [ADR-048](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-048-als-model-not-adopted.md)
 - 실사용자 지표
   - 없는 것을 있는 것처럼 쓰지 않음
   - 필요한 결정에서 경계를 남김

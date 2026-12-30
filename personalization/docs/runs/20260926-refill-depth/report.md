@@ -1,9 +1,9 @@
 # 홈 되채우기 깊이와 인기 창 (#344)
 
-- 배경: [ADR-045](../../../../docs/adr/ADR-045-real-popularity-and-refill.md)는 되채우기 깊이 2 를 기본으로 정함
+- 배경: [ADR-045](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-045-real-popularity-and-refill.md)는 되채우기 깊이 2 를 기본으로 정함
   - ADR 의 기록: "깊이 2가 측정된 유일한 값이다", "`all_time` 은 재지 않았다"
 - 방법: [M7c](../20260921-m7c-인기신호와-되채우기/report.md)와 같은 하네스 · 조건으로 깊이 1~4 와 all_time 을 측정
-- 판정 기준: [이슈 #344](https://github.com/dj258255/BE-commerce/issues/344)에 측정 전에 적음
+- 판정 기준: [이슈 #344](https://github.com/beomsu-commerce/backend/issues/344)에 측정 전에 적음
 
 결론:
 

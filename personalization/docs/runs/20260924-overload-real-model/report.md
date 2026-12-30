@@ -7,8 +7,8 @@
 2. 홈 다음 쪽 `/page` 는 게이트 밖에서 모델 서버를 무너뜨릴 수 있었다. 2쪽 121/s 를 자리 없이 보내자 모델 호출이 전부 실패했고 추천 행도 같이 실패했다. `/page` 가 추천 행과 같은 동시 호출 자리를 쓰게 했다
 3. 그 부하에서 먼저 무너진 것은 앱이었다. 모델 없이 규칙 행만 만들어도 2쪽 121/s 에서 앱이 무너졌다. 이 머신에서 2쪽 앱 경로는 초당 30~60건 사이에서 포화한다
 
-- 판정 기준과 두 번의 설계 수정은 [이슈 #271](https://github.com/dj258255/BE-commerce/issues/271) 본문과 댓글에 측정 전에 적었다
-- 결정은 [ADR-067](../../../../docs/adr/ADR-067-genpage-page-shares-capacity.md)
+- 판정 기준과 두 번의 설계 수정은 [이슈 #271](https://github.com/beomsu-commerce/backend/issues/271) 본문과 댓글에 측정 전에 적었다
+- 결정은 [ADR-067](https://github.com/beomsu-commerce/backend/blob/main/docs/adr/ADR-067-genpage-page-shares-capacity.md)
 
 ## 환경
 
