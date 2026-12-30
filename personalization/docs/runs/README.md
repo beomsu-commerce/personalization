@@ -21,7 +21,7 @@ H&M 고객 id 가 들어 있던 실험 원자료 100개 파일을 2026-12-30 에
 
 ## 다시 만드는 방법
 
-1. Kaggle 에서 규칙에 동의하고 H&M 데이터를 받아 `personalization/data/hm/` 에 둔다. 파일 배치는 [데이터 문서](../00-data.md)를 따른다
+1. Kaggle 에서 규칙에 동의한 뒤 `python3 personalization/pipeline/fetch_hm.py`(Hugging Face 의 제3자 미러에서 받는다)로 받고 `normalize_hm.py` 로 정규화한다. 원본은 `personalization/data/hm/raw/` 에 놓인다. 필드는 [데이터 문서](../00-data.md)에 있다
 2. 각 리포트의 「재현」 명령을 돌린다. 모델 체크포인트와 순위 점수가 먼저 있어야 한다
 3. 조각 JSON 을 `gzip` 으로 줄이면 뺀 파일과 같은 이름이 된다
 4. `tools/run-s1.sh` · `run-s3.sh` · `run-s4.sh` 는 D3 의 `B-1.json.gz` 와 D5 의 `H-thin-4-*.json.gz` 를 `$GENPAGE_DATA/hm/runs-archive/<실험>/final/` 에서 읽는다. 다른 곳에 두면 `B_PAGES` · `H_PAGES` 로 준다

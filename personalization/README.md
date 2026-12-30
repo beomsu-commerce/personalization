@@ -24,7 +24,7 @@ BE-commerce의 개인화 시스템입니다. 모델 품질을 겨루는 프로�
 ## 현재 상태
 
 - 백엔드
-  - 앱 안의 `recommendation`·`home`·`personalization`·`experiment` 모듈로 동작
+  - [backend](https://github.com/beomsu-commerce/backend) 앱 안의 `recommendation`·`home`·`personalization`·`experiment` 모듈로 동작
   - 실험 E1~E6과 홈 조립(M7)을 실측으로 닫음
   - 마일스톤 M0~M12 완료([ROADMAP.md](ROADMAP.md))
 - 모델
@@ -35,7 +35,7 @@ BE-commerce의 개인화 시스템입니다. 모델 품질을 겨루는 프로�
   - GenPage v2(`genpage2/`, [docs/genpage-v2](docs/genpage-v2/))
   - 원문 구성 요소를 데이터가 허락하는 범위까지 옮기고 두 발견을 다시 측정
 - 프론트
-  - 개인화 홈과 실험 콘솔은 `apps/web`(Next.js)으로 이전
+  - 개인화 홈과 실험 콘솔은 [web 저장소](https://github.com/beomsu-commerce/web)(Next.js)로 이전
   - `web/`는 이전 정적 화면
 - M12 이후의 결정(모델 서빙·과부하 재측정·홈 다음 쪽 입력 등)
   - ROADMAP 표에 아직 행이 없음
@@ -55,8 +55,8 @@ BE-commerce의 개인화 시스템입니다. 모델 품질을 겨루는 프로�
 
 ## 경계
 
-- `BE-commerce` 모노레포 안의 자기완결 영역
-- 지금은 통째로 떼어낼 수 있는 형태로만 유지
+- 2026-12-30에 `BE-commerce` 모노레포에서 이 저장소로 옮김
+- 나뉜 것은 저장소. 추천, 홈 조립, 실험 배정은 여전히 backend 앱 안의 모듈로 동작
 - 서비스 분리는 경계가 측정으로 증명된 뒤에 결정
 
 ```
@@ -65,7 +65,8 @@ personalization/
 ├── serving/    GenPage 모델 서버(파이썬 HTTP)
 ├── genpage2/   GenPage v2(진행 중)
 ├── docs/       데이터 계약·아키텍처·실험 명세·검증 기록(runs/)
-└── web/        이전 정적 화면. 지금 화면은 apps/web
+├── taobao/     Taobao 데이터 실험
+└── web/        이전 정적 화면. 지금 화면은 web 저장소
 ```
 
 ## 데이터
