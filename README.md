@@ -42,7 +42,7 @@ cd .. && python3 tools/check_doc_links.py
 ## 데이터
 
 - H&M 데이터는 저장소에 없음. Kaggle 대회 규칙이 재배포를 금지함
-- 각자 규칙에 동의한 뒤 `python3 personalization/pipeline/fetch_hm.py`로 받음. `personalization/data/hm/raw/`에 parquet으로 저장됨([필드 설명](personalization/docs/00-data.md))
+- 각자 대회 규칙을 확인하고 동의한 뒤 받음. `python3 personalization/pipeline/fetch_hm.py`는 Kaggle 인증이 필요 없는 Hugging Face의 제3자 미러에서 받음. `personalization/data/hm/raw/`에 parquet으로 저장됨([필드 설명](personalization/docs/00-data.md))
 - 고객 id가 든 실험 산출물도 커밋하지 않음. 다시 만드는 방법은 [runs/README.md](personalization/docs/runs/README.md)에 있음
 
 ## 측정 스크립트의 전제
