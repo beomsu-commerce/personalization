@@ -22,7 +22,8 @@
   # 앱을 한 번 띄워 마이그레이션 → python personalization/pipeline/promote_products.py --emit-sql --load
   PY=<.venv-genpage>/bin/python bash tools/run-s2.sh
   ```
-- 원자료: `m1.*` · `m2-*.*` · `m3-*.*` · `m4*.*` · `sample.*` · `accounts.*`
+- 원자료: `m1.md` · `m1.txt` · `m2-*.*` · `m3-*.*` · `m4*.*` · `sample.txt` · `accounts.txt`
+  - `m1.json` · `sample.json` · `accounts.json` 은 고객 id 가 들어 있어 저장소에서 뺌([뺀 자료](../README.md))
   - 앱 · 모델 서버 로그는 크고 로컬 경로가 섞여 올리지 않음
   - 계정 파일에는 비밀번호가 없음
 

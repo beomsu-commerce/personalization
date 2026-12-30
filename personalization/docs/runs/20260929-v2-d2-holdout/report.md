@@ -18,8 +18,9 @@
   ```
   PY=<.venv-genpage>/bin/python bash tools/run-d2-holdout.sh
   ```
-  - 짝 비교만 다시 하려면 `python -m genpage2.paired_compare --mode final --a r-final/pages.json.gz --b g1-final-[1-5].json.gz`
-- 원자료: `r-final/`(결과 · 고객별 페이지), `g1-final-[1-5].json.gz`, `g1-final.json`, `paired-final.json`
+  - 짝 비교만 다시 하려면 `python -m genpage2.paired_compare --mode final --a r-final/pages.json.gz --b g1-final-[1-5].json.gz`(두 입력은 위 명령으로 먼저 만듦)
+- 원자료: `r-final/ranker_base_final.json`, `g1-final.json`, `paired-final.json`
+  - 고객별 페이지 `r-final/pages.json.gz` 와 조각 `g1-final-[1-5].json.gz` 는 고객 id 가 들어 있어 저장소에서 뺌([뺀 자료](../README.md))
 - 첫 홀드아웃 실행은 유실
   - 2026-09-29 자정 무렵 노트북이 재부팅돼 `/private/tmp` 의 작업 트리 · 가상환경 · 돌던 실행이 사라짐
   - 가상환경을 새로 만들어 처음부터 다시 실행

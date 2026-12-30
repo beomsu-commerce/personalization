@@ -22,8 +22,9 @@ SCORES=${SCORES:-$GENPAGE_DATA/hm/runs-archive/20260929-v2-d3-page/final/scores.
 # 오프라인(eval_meta.history)과 서버의 다시 사기 행 이력이 같아진다(_events_of 참고).
 HISTORY_EVENTS=${HISTORY_EVENTS:-100}
 # D3 final B 조각(1개) · D5 final H-thin-4 조각(8개). 서버의 page-store 와 L1 비교에 함께 쓴다.
-B_PAGES=${B_PAGES:-$(pwd)/personalization/docs/runs/20260929-v2-d3-page/final/B-1.json.gz}
-H_PAGES=${H_PAGES:-$(pwd)/personalization/docs/runs/20261001-v2-d5-thin-rows/final/H-thin-4-*.json.gz}
+# 고객 id 가 들어 있어 저장소에 없다. 만드는 방법은 personalization/docs/runs/README.md.
+B_PAGES=${B_PAGES:-$GENPAGE_DATA/hm/runs-archive/20260929-v2-d3-page/final/B-1.json.gz}
+H_PAGES=${H_PAGES:-$GENPAGE_DATA/hm/runs-archive/20261001-v2-d5-thin-rows/final/H-thin-4-*.json.gz}
 PAGE_STORE=${PAGE_STORE:-$H_PAGES}
 mkdir -p "$OUT"
 

@@ -18,7 +18,8 @@
   PY=<genpage 가상환경>/bin/python bash tools/run-c5.sh
   ```
   특정 변형만 돌리려면 `VARIANTS="m2 m3"` 를 준다
-- 원자료: `m?-eval.json`(합친 결과), `m?-eval-[1-5].json.gz`(조각별 페이지)
+- 원자료: `m?-eval.json`(합친 결과)
+  - 조각별 페이지 `m?-eval-[1-5].json.gz` 는 고객 id 가 들어 있어 저장소에서 뺌([뺀 자료](../README.md))
 
 ## 결과
 

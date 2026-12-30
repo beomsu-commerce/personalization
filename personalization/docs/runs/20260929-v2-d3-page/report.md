@@ -23,8 +23,9 @@
   MODE=final VARIANTS="B G-row" PY=<.venv-genpage>/bin/python bash tools/run-d3.sh     # 홀드아웃
   python -m genpage2.paired_compare --mode final --a final/B-1.json.gz --b final/G-row-[1-8].json.gz
   ```
-- 원자료: `validate/`, `final/`
-  - 조각은 gz 로 줄였고 로그는 결과 JSON 과 겹치는 부분을 뺌
+- 원자료: `validate/`, `final/`의 합친 결과와 짝 비교
+  - 고객별 페이지 조각 `B-*.json.gz` · `G-*.json.gz` 는 고객 id 가 들어 있어 저장소에서 뺌([뺀 자료](../README.md))
+  - 로그는 결과 JSON 과 겹치는 부분을 뺌
   - 고객별 점수 `r/scores.json.gz` · 페이지 `r/pages.json.gz` 는 크기 때문에 올리지 않음(`run-d3.sh` 로 다시 생성)
 
 ## 세 변형

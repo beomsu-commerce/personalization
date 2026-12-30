@@ -28,8 +28,9 @@ ITEMS_PER_ROW=8
 # 고객 수만 스모크 축소용으로 뚫는다(기본 0 = 홀드아웃 구매 고객 전원).
 CUSTOMERS=${CUSTOMERS:-0}
 # 서버의 page-store · L1 비교에 쓰던 S1 의 입력들(final B 조각 1개 · H-thin-4 조각 8개).
-B_PAGES=${B_PAGES:-$ROOT/personalization/docs/runs/20260929-v2-d3-page/final/B-1.json.gz}
-H_PAGES=${H_PAGES:-$ROOT/personalization/docs/runs/20261001-v2-d5-thin-rows/final/H-thin-4-*.json.gz}
+# 고객 id 가 들어 있어 저장소에 없다. 만드는 방법은 personalization/docs/runs/README.md.
+B_PAGES=${B_PAGES:-$GENPAGE_DATA/hm/runs-archive/20260929-v2-d3-page/final/B-1.json.gz}
+H_PAGES=${H_PAGES:-$GENPAGE_DATA/hm/runs-archive/20261001-v2-d5-thin-rows/final/H-thin-4-*.json.gz}
 PAGE_STORE=${PAGE_STORE:-$H_PAGES}
 # 고객별 A · B 값은 저장소 밖(GENPAGE_DATA 는 gitignore)에 남긴다 — 다음에 짝 상관을 다시 본다.
 PAIRED_CUSTOMERS=${PAIRED_CUSTOMERS:-$GENPAGE_DATA/hm/runs-s4-app-config-ab/paired-customers.parquet}
